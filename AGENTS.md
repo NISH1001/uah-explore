@@ -238,6 +238,14 @@ node tools/privacy.mjs
 - Look at the new pictures and signs yourself too: no real people, license plates, papers or room numbers. A script can't see that.
 - If it finds something, don't push. Take it out of the commits as well, not only out of the newest files. If it was pushed already, tell the owner at once.
 
+### Tests of what happens can run faster
+
+A drive across the map takes as long as driving it. For a test of *what happens* (does the car take the right way, arrive, park, touch nothing; does a walk get there), run the game three times as fast: open it with `?fast=3`, or set `game.fast = 3` in the console. Only on your own computer; the published game has no such switch. The extra steps work out the world and draw nothing, and each step is as long as in normal play, so the result is the same.
+
+- Never use it for a test of speed. Frames, longest frame, start-up and memory only mean something at the real pace. The switch is off unless a test asks for it.
+- Don't report frame times from a fast run.
+- Ask the planner before you drive: `game.fsd` shows the way and the time it expects within seconds. Drive only when the way is right.
+
 ## Measure before and after
 
 Take the numbers on `main` first and then on your branch, on the same computer, in the same place and window size. Put both in the pull request.
