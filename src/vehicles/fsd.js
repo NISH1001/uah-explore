@@ -126,6 +126,14 @@ export class Fsd {
     runs.sort((a, b) => a.i0 - b.i0); let g = null; for (const r of runs) { if (r.i0 < 3) continue; r.shift = r.same > .8 && (this.roads.edges[P[r.i0].e]?.r.zip || runs.some(q => q !== r && q.same > .8 && q.l.pts.length && Math.abs(q.l.len - r.l.len) < 30 && q.i0 < r.i0 - 8 && q.i1 >= r.i0 - 6));     // only from one lane into the one beside it, or where two lanes become one
       const room = P[r.i0].s - (g ? P[g.runs.at(-1).i1].s : -99); if (g && (room < K * 2 + 3) && g.runs.at(-1).same < .8) g.runs.push(r); else { if (g && g.runs.at(-1) && r.l !== g.runs.at(-1).l && r.i0 < g.runs.at(-1).i1 && g.runs.at(-1).same < .8) { g.runs.push(r); continue; } stops.push(g = { runs: [r], i: r.i0, s: P[r.i0].s - K - .9 }); } } stops.sort((a, b) => a.s - b.s);
   }
+  // The colour of the traffic light that the car at (x, z), heading h, drives towards: the first junction straight ahead within 80 m. Null without one.
+  // For the one who drives by hand (drive.js): the same lamp that this car would wait at.
+  ahead(x, z, h) {
+    const now = performance.now(); if (!this.lampList || now - this.lampAt > 5000) { this.lampList = lights(this.traffic).filter(l => !l.zebra); this.lampAt = now; }
+    const a = -Math.sin(h), b = -Math.cos(h), inn = (L, X, Z) => X > L.box[0] && X < L.box[2] && Z > L.box[1] && Z < L.box[3] && (!L.area || inArea(L.area, X, Z));
+    for (const L of this.lampList) { const [x0, z0, x1, z1] = L.box; if (x < x0 - 82 || x > x1 + 82 || z < z0 - 82 || z > z1 + 82 || inn(L, x, z)) continue; for (let d = 2; d <= 80; d += 2) if (inn(L, x + a * d, z + b * d)) return (Math.abs(Math.cos(h)) > .7 ? L.main : L.side)(); }
+    return null;
+  }
   // Nobody comes along the lanes to be crossed or joined, for as long as it takes.
   clear(y, s, u) {
     if (y.yields?.full) { if (y.s - s < 1.6 && u < .12) y.since ??= y.age; return y.age - y.since > 1 && !passing(y.yields, this.cars()); }      // a stop sign: stand first, then look
