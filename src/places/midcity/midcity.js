@@ -20,7 +20,7 @@ import { courtTree } from './fitcourt.js';
 import { openRoadside, roadsideTree, roadsidePlaces, moreIslands } from './roadside.js';
 import { partTree } from './midcityparts.js';
 import { SPOTS } from '../../vehicles/traffic.js';
-import { openStreets, paintGround, walksBeside, EDGES, joinDecks, tick, keepRows } from './midcitystreets.js';
+import { openStreets, paintGround, walksBeside, EDGES, joinDecks, keepRows } from './midcitystreets.js';
 import { JEFF_DOOR } from './roomjeff.js';
 import { INDIE_DOOR } from './roomindie.js';
 import { outlines, pieces } from './midcitysquares.js';
@@ -108,7 +108,7 @@ export class Midcity {
   enter(l) { this.wait_.push(...l); if (this.areas_) for (const p of this.wait_.splice(0)) this.areas_.add(Object.assign(p, { solid: () => { this.walls++; } })); }      // ways looked for before their walls were there are looked for again (Both.state)
   // in every picture
   look(P) {
-    const R = this.touch ? 420 : 1100, out = this.g; out.visible = P.x < EDGE + R && P.z < -1130 + R || this.covers(P.x, P.z, R) /* Wynn Drive reaches far south of the rest (wynnway.js) */; if (!out.visible) return; const e = OPEN.eye, h = innerHeight; tick(performance.now() / 1000); LAMPS.dark.value = dusk(e); LAMPS.look(P); NEON.look(P); this.frame?.(); for (const g of this.list) g.userData.show?.(P, e, h);
+    const R = this.touch ? 420 : 1100, out = this.g; out.visible = P.x < EDGE + R && P.z < -1130 + R || this.covers(P.x, P.z, R) /* Wynn Drive reaches far south of the rest (wynnway.js) */; if (!out.visible) return; const e = OPEN.eye, h = innerHeight; LAMPS.dark.value = dusk(e); LAMPS.look(P); NEON.look(P); this.frame?.(); for (const g of this.list) g.userData.show?.(P, e, h);
   }
 }
 

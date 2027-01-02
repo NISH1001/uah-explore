@@ -119,7 +119,7 @@ Measure it yourself with `tools/benchmark.mjs`; `AGENTS.md` says what else to te
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, version numbers and what to test before a pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, version numbers and what to test before a pull request. What is planned next is in [docs/TODO.md](docs/TODO.md).
 
 ## License
 
